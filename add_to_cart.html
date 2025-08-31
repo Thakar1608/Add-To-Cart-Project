@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1e1c1a, #ffffff);
+      margin: 0;
+      padding: 0;
+      
+    }
+
+    header {
+      background: linear-gradient(135deg, #4a90e2, #357abd);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      width: 250px;
+      height: 370px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #f4f4f4;
+    }
+
+    .card h3 {
+      margin: 12px 0 5px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .card p {
+      font-size: 16px;
+      font-weight: 500;
+      color: #4a90e2;
+      margin: 5px 0 15px;
+    }
+
+    .card button {
+      background: linear-gradient(135deg, #4a90e2, #357abd);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .card button:hover {
+      background: linear-gradient(135deg, #5c88b3, #2c5fa8);
+      transform: scale(1.05);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart {
+      background: #fff;
+      margin: 20px auto;
+      padding: 25px;
+      max-width: 600px;
+      border-radius: 18px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+      transition: all 0.3s ease;
+    }
+
+    .cart:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .cart h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #4a90e2;
+      font-size: 24px;
+      border-bottom: 2px solid #f2f2f2;
+      padding-bottom: 10px;
+    }
+
+    .cart-items {
+      margin-top: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #ddd;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .remove-btn {
+      background: #b7b4b4;
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 28px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #956565;
+      transform: scale(1.1);
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header>🛒 My Shop</header>
+
+  <div class="container">
+    <div class="card">
+      <img src="stylish_shoes.jpg" alt="Shoes">
+      <h3>Running Shoes</h3>
+      <p>$50</p>
+      <button onclick="addToCart('Running Shoes', 50)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="stylish_watch.jpg" alt="Watch">
+      <h3>Smart Watch</h3>
+      <p>$120</p>
+      <button onclick="addToCart('Smart Watch', 120)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="stylish_headphone.jpg" alt="Headphones">
+      <h3>Headphones</h3>
+      <p>$80</p>
+      <button onclick="addToCart('Headphones', 80)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>🛍️ Shopping Cart</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total">Total: $<span id="total">0</span></div>
+  </div>
+
+  <script>
+    let total = 0;
+
+    function addToCart(product, price) {
+      const cartItems = document.getElementById("cartItems");
+
+      const item = document.createElement("div");
+      item.classList.add("cart-item");
+      item.innerHTML = `
+        <span>${product} - $${price}</span>
+        <button class="remove-btn" onclick="removeItem(this, ${price})">❌</button>
+      `;
+
+      cartItems.appendChild(item);
+
+      total += price;
+      document.getElementById("total").innerText = total;
+    }
+
+    function removeItem(button, price) {
+      const item = button.parentElement;
+      item.remove();
+      total -= price;
+      document.getElementById("total").innerText = total;
+    }
+  </script>
+</body>
+</html>
